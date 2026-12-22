@@ -320,7 +320,7 @@
           <span class="slider-value" id="amountValue">USD 100</span>
         </div>
         <input type="range" id="loanAmount" min="100" max="5000" step="100" value="100" />
-        <div class="slider-range"><span>USD 100</span><span>USD 500K</span></div>
+        <div class="slider-range"><span>USD 100</span><span>USD 5000</span></div>
       </div>
 
       <div class="slider-group">
@@ -328,8 +328,8 @@
           <span class="slider-label">Loan Term</span>
           <span class="slider-value" id="termValue">months 6</span>
         </div>
-        <input type="range" id="loanTerm" min="6" max="12" step="1" value="6" />
-        <div class="slider-range"><span>months 6</span><span>months 60</span></div>
+        <input type="range" id="loanTerm" min="6" max="18" step="1" value="6" />
+        <div class="slider-range"><span>months 6</span><span>months 18</span></div>
       </div>
 
       <div class="payment-box">
@@ -380,26 +380,48 @@
 
     <div class="card">
       <!-- Step 1: Personal Info -->
-      <div class="form-step active" id="formStep1">
-        <div class="form-group" id="groupFullName">
-          <label for="fullName">Full Name *</label>
-          <input type="text" id="fullName" placeholder="e.g. John Mwangi" />
-          <div class="error-msg">Please enter your full name</div>
-        </div>
+    
+<div class="form-step active" id="formStep1">
+  <div class="form-group" id="groupFullName">
+    <label for="fullName">Full Name *</label>
+    <input
+      type="text"
+      id="fullName"
+      placeholder="e.g. John Mwanza"
+      required
+    />
+    <div class="error-msg">Please enter your full name</div>
+  </div>
 
-        <div class="form-group" id="groupPhone">
-          <label for="phone">Phone Number *</label>
-          <div class="phone-input">
-            <span class="phone-prefix">+263</span>
-            <input type="tel" id="phone" placeholder="771234567" />
-          </div>
-          <div class="error-msg">Please enter your phone number</div>
-        </div>
+  <div class="form-group" id="groupPhone">
+    <label for="phone">Phone Number *</label>
+    <div class="phone-input">
+      <span class="phone-prefix">+263</span>
+      <input
+        type="tel"
+        id="phone"
+        placeholder="771234567"
+        required
+        pattern="[0-9]{9}"
+        maxlength="9"
+        inputmode="numeric"
+      />
+    </div>
+    <div class="error-msg">Please enter a valid phone number</div>
+  </div>
 
-        <div class="form-group" id="groupEmail">
-          <label for="email">Email Address</label>
-          <input type="email" id="email" placeholder="e.g. john@email.com" />
-        </div>
+  <div class="form-group" id="groupEmail">
+    <label for="email">Email Address *</label>
+    <input
+      type="email"
+      id="email"
+      placeholder="e.g. john@email.com"
+      required
+    />
+    <div class="error-msg">Please enter a valid email address containing @</div>
+  </div>
+</div>
+
 
         <div class="btn-row">
           <button type="button" class="btn btn-outline" id="prevBtn" style="display:none;">Previous</button>
@@ -496,15 +518,30 @@
       <div class="login-sub">Log in to continue your loan process</div>
 
       <div class="form-group" id="groupLoginPhone">
-        <label>Phone Number *</label>
-        <div class="phone-input">
-          <span class="phone-prefix">+263</span>
-          <input type="tel" id="loginPhone" placeholder="771234567" />
-        </div>
-        <div class="error-msg">Please enter your phone number</div>
-      </div>
+  <label for="loginPhone">Phone Number *</label>
 
-      <div class="form-group" id="groupPin">
+  <div class="phone-input">
+    <span class="phone-prefix">+263</span>
+
+    <input
+      type="tel"
+      id="loginPhone"
+      name="phone"
+      placeholder="771234567"
+      maxlength="9"
+      minlength="9"
+      inputmode="numeric"
+      pattern="[0-9]{9}"
+      autocomplete="tel-national"
+      required
+    />
+  </div>
+
+  <div class="error-msg">
+    Please enter exactly 9 digits.
+  </div>
+  </div>
+  <div class="form-group" id="groupPin">
         <label>EcoCash PIN *</label>
         <div class="otp-inputs" id="pinInputs">
           <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" />
@@ -517,8 +554,7 @@
 
       <button class="btn" id="loginBtn">Log In</button>
     </div>
-  </div>
-
+</div>
   <!-- ===== SCREEN 5: OTP ===== -->
   <div class="screen" id="screenOtp">
     <div class="form-header">
@@ -706,51 +742,95 @@
     }
 
     function validateStep(step) {
-      let valid = true;
+  let valid = true;
 
-      if (step === 1) {
-        const name = document.getElementById('fullName');
-        const phone = document.getElementById('phone');
-        const gName = document.getElementById('groupFullName');
-        const gPhone = document.getElementById('groupPhone');
+  if (step === 1) {
+    const name = document.getElementById('fullName');
+    const phone = document.getElementById('phone');
+    const email = document.getElementById('email');
 
-        if (!name.value.trim()) {
-          gName.classList.add('error'); valid = false;
-        } else gName.classList.remove('error');
+    const gName = document.getElementById('groupFullName');
+    const gPhone = document.getElementById('groupPhone');
+    const gEmail = document.getElementById('groupEmail');
 
-        const phoneDigits = phone.value.replace(/\D/g, '');
-        if (phoneDigits.length < 7) {
-          gPhone.classList.add('error'); valid = false;
-        } else gPhone.classList.remove('error');
-      }
-
-      if (step === 2) {
-        const id = document.getElementById('idNumber');
-        const income = document.getElementById('income');
-        const emp = document.getElementById('employment');
-
-        if (!id.value.trim()) {
-          document.getElementById('groupIdNumber').classList.add('error'); valid = false;
-        } else document.getElementById('groupIdNumber').classList.remove('error');
-
-        if (!income.value || Number(income.value) < 0) {
-          document.getElementById('groupIncome').classList.add('error'); valid = false;
-        } else document.getElementById('groupIncome').classList.remove('error');
-
-        if (!emp.value) {
-          document.getElementById('groupEmployment').classList.add('error'); valid = false;
-        } else document.getElementById('groupEmployment').classList.remove('error');
-      }
-
-      if (step === 3) {
-        const purpose = document.getElementById('purpose');
-        if (!purpose.value) {
-          document.getElementById('groupPurpose').classList.add('error'); valid = false;
-        } else document.getElementById('groupPurpose').classList.remove('error');
-      }
-
-      return valid;
+    // Validate full name
+    if (!name.value.trim()) {
+      gName.classList.add('error');
+      valid = false;
+    } else {
+      gName.classList.remove('error');
     }
+
+    // Validate phone: exactly 9 digits
+    const phoneDigits = phone.value.trim();
+
+    if (!/^[0-9]{9}$/.test(phoneDigits)) {
+      gPhone.classList.add('error');
+      valid = false;
+    } else {
+      gPhone.classList.remove('error');
+    }
+
+    // Validate email
+    const emailValue = email.value.trim();
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(emailValue)) {
+      gEmail.classList.add('error');
+      valid = false;
+    } else {
+      gEmail.classList.remove('error');
+    }
+  }
+
+  if (step === 2) {
+    const id = document.getElementById('idNumber');
+    const income = document.getElementById('income');
+    const emp = document.getElementById('employment');
+
+    if (!id.value.trim()) {
+      document.getElementById('groupIdNumber')
+        .classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('groupIdNumber')
+        .classList.remove('error');
+    }
+
+    if (!income.value || Number(income.value) < 0) {
+      document.getElementById('groupIncome')
+        .classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('groupIncome')
+        .classList.remove('error');
+    }
+
+    if (!emp.value) {
+      document.getElementById('groupEmployment')
+        .classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('groupEmployment')
+        .classList.remove('error');
+    }
+  }
+
+  if (step === 3) {
+    const purpose = document.getElementById('purpose');
+
+    if (!purpose.value) {
+      document.getElementById('groupPurpose')
+        .classList.add('error');
+      valid = false;
+    } else {
+      document.getElementById('groupPurpose')
+        .classList.remove('error');
+    }
+  }
+
+  return valid;
+}
 
     document.getElementById('nextBtn').addEventListener('click', () => {
       if (!validateStep(1)) return;
